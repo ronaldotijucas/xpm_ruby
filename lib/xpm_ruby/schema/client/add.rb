@@ -4,6 +4,8 @@ module XpmRuby
   module Schema
     module Client
       Add = Types::Hash.schema(
+        Title?: Types::String,
+        Gender?: Types::String,
         Name: Types::String,
         Email?: Types::String,
         Address?: Types::String,

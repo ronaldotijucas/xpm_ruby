@@ -6,6 +6,8 @@ module XpmRuby
       Update = Types::Hash.schema(
         ID: Types::Coercible::String,
         Name?: Types::String,
+        Title?: Types::String,
+        Gender?: Types::String,
         Email?: Types::String,
         Address?: Types::String,
         City?: Types::String,
