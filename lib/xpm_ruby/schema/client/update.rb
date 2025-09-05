@@ -4,7 +4,7 @@ module XpmRuby
   module Schema
     module Client
       Update = Types::Hash.schema(
-        ID: Types::Coercible::String,
+        UUID: Types::String,
         Name?: Types::String,
         Title?: Types::String,
         Gender?: Types::String,
