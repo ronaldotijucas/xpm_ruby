@@ -15,6 +15,27 @@ module XpmRuby
             expect(response["Status"]).to eq("OK")
           end
         end
+
+        it "should explicitly request XML via the Accept and Content-Type headers" do
+          VCR.use_cassette("xpm_ruby/connection/get") do
+            connection = Connection.new(access_token: access_token, xero_tenant_id: xero_tenant_id)
+
+            # Assert the outgoing args inside and_wrap_original rather than with
+            # `receive(:get).with(...)`: ActiveSupport 7.1 adds Object#with, and
+            # RSpec's Receive matcher skips defining its own `with` when the
+            # method is already defined, so `.with` would hit ActiveSupport's.
+            expect_any_instance_of(Faraday::Connection).to receive(:get).and_wrap_original do |original, *args|
+              expect(args).to match(["staff.api/list", nil, hash_including(
+                "Accept" => "application/xml",
+                "Content-Type" => "application/xml"
+              )])
+
+              original.call(*args)
+            end
+
+            connection.get(endpoint: "staff.api/list")
+          end
+        end
       end
 
       context "with an invalid xero_tenant_id" do
@@ -101,6 +122,16 @@ module XpmRuby
         it "should post to Faraday with the right endpoint, data and headers" do
           VCR.use_cassette("xpm_ruby/connection/post") do
             connection = Connection.new(access_token: access_token, xero_tenant_id: xero_tenant_id)
+
+            expect_any_instance_of(Faraday::Connection).to receive(:post).and_wrap_original do |original, *args|
+              expect(args).to match(["job.api/add", xml_string, hash_including(
+                "Accept" => "application/xml",
+                "Content-Type" => "application/xml"
+              )])
+
+              original.call(*args)
+            end
+
             response = connection.post(endpoint: "job.api/add", data: xml_string)
 
             expect(response["Status"]).to eq("OK")

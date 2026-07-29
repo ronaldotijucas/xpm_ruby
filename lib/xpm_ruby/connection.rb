@@ -61,7 +61,7 @@ module XpmRuby
     end
 
     def headers
-      { "Authorization" => @authorization, "xero-tenant-id" => @xero_tenant_id, "content_type" => "application/xml" }
+      { "Authorization" => @authorization, "xero-tenant-id" => @xero_tenant_id, "Accept" => "application/xml", "Content-Type" => "application/xml" }
     end
 
     def xpm_url
