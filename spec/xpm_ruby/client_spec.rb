@@ -25,7 +25,7 @@ module XpmRuby
       let(:xero_tenant_id) { "XERO_TENANT_ID" }
       let(:access_token) { "access_token" }
 
-      let(:client) { { "ID" => 25655881, "Name" => "Acmer Pty Ltd" } }
+      let(:client) { { "UUID" => "6fa8c9e2-1b4d-4f3a-9c7e-2d5b8a0f1e34", "Name" => "Acmer Pty Ltd" } }
 
       it "updates client" do
         VCR.use_cassette("xpm_ruby/client/update") do
