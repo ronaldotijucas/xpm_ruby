@@ -23,6 +23,13 @@ module XpmRuby
           add = Client::Add[hash]
           expect(add[:Phone]).to eql("88880000")
         end
+
+        it "should keep the title and place of birth country code" do
+          hash = { "Name" => "Joe Bloggs", "Title" => "Mr", "PlaceOfBirthCountryCode" => "BR" }
+          add = Client::Add[hash]
+          expect(add[:Title]).to eql("Mr")
+          expect(add[:PlaceOfBirthCountryCode]).to eql("BR")
+        end
       end
 
       context "with an invalid Add schema" do
